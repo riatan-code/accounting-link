@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EY新日本の監査先をランダム表示 | 監査先ランダム企業研究</title>
+<meta name="description" content="EY新日本有限責任監査法人が監査する上場企業から1社をランダムに選び、Wikipediaの記事を開きます。">
+<meta property="og:title" content="EY新日本の監査先をランダム表示">
+<meta property="og:description" content="EY新日本有限責任監査法人が監査する上場企業51社から1社をランダムに選び、Wikipediaの記事を開きます。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script>
+(function () {
+  var T = ["INPEX", "J-オイルミルズ", "オエノンホールディングス", "オリオンビール", "カネコ種苗", "クラフティア", "コカ・コーラボトラーズジャパンホールディングス", "コモ (製パン)", "サッポロホールディングス", "ニチレイ", "ニッスイ", "ニップン", "プリマハム", "ホクト", "ユアテック", "ユキグニファクトリー", "ライト工業", "三機工業", "不二家", "世紀東急工業", "五洋建設", "住友林業", "佐田建設", "北陸電気工事", "古河機械金属", "名工建設", "大和ハウス工業", "大東建託", "大林組", "太平洋興発", "日和産業", "日本コークス工業", "日本乾溜工業", "日特建設", "日鉄鉱業", "明星工業", "昭和産業", "東亜建設工業", "東急建設", "松井建設", "森永乳業", "植木組", "江崎グリコ", "淺沼組", "清水建設", "田辺工業", "石油資源開発", "福田組", "積水ハウス", "第一建設工業", "長谷工コーポレーション"];
+  // 各社が均等な確率になるよう、偏りのない乱数で1社を選ぶ
+  var n = T.length, limit = Math.floor(4294967296 / n) * n, b = new Uint32Array(1);
+  do { crypto.getRandomValues(b); } while (b[0] >= limit);
+  var title = T[b[0] % n].replace(/ /g, "_");
+  location.replace("https://ja.wikipedia.org/wiki/" + encodeURIComponent(title).replace(/%2F/g, "/"));
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;margin:2rem 1rem;color:#222;background:#fff}</style>
+</head>
+<body>
+<p>Wikipediaを開いています…</p>
+<noscript><p>このページはJavaScriptを使用します。ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
+<p><a href="../">監査先ランダム企業研究 トップへ</a></p>
+</body>
+</html>
