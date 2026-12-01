@@ -174,30 +174,34 @@ dd{margin:0}
     bar.style.width = (vis * 100) + "%";
     bar.style.transform = "translateX(" + (r * (1 / vis - 1) * 100) + "%)";
     prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max - 2;
-    if (touch) {  // スマホ: いま表示しているカードの法人をテーマにする
-      var i = track.scrollLeft >= max - 2 ? cards.length - 1 : Math.round(track.scrollLeft / step());
-      theme(cards[i]);
-    }
+    // 矢印やスワイプで動かした後は、先頭に来ているカードの法人をテーマにする
+    if (engaged) { base = cards[track.scrollLeft >= max - 2 ? cards.length - 1 : Math.round(track.scrollLeft / step())]; theme(); }
   }
 
-  // 法人の色で画面全体のテーマを変える(パソコン: カーソルを合わせたカード / スマホ: 表示中のカード)
+  // 法人の色で画面全体のテーマを変える
+  //  - 矢印・スワイプ・ドラッグで動かすと、先頭に来たカードの法人の色になる(全端末)
+  //  - パソコンではカーソルを合わせたカードの色を優先し、離すと先頭のカードの色に戻る
   var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-  var touch = matchMedia("(hover: none)").matches, current = null;
-  function theme(card) {
+  var engaged = false, base = null, hovered = null, current;
+  function theme() {
+    var card = hovered || base;
     if (card === current) return; current = card;
     var c = card ? getComputedStyle(card).getPropertyValue("--c").trim() : "#ffffff";
     root.style.setProperty("--t", c);
     var n = parseInt(c.slice(1), 16), mix = function (v) { return Math.round(v * 0.13 + 255 * 0.87); };
     meta.setAttribute("content", "rgb(" + mix(n >> 16) + "," + mix((n >> 8) & 255) + "," + mix(n & 255) + ")");
   }
-  if (!touch) {
+  track.addEventListener("scroll", function () { engaged = true; }, { passive: true, once: true });
+  if (matchMedia("(hover: hover)").matches) {
     cards.forEach(function (c) {
-      c.addEventListener("pointerenter", function () { theme(c); });
-      c.addEventListener("focus", function () { theme(c); });
+      c.addEventListener("pointerenter", function () { hovered = c; theme(); });
+      c.addEventListener("pointerleave", function () { if (hovered === c) { hovered = null; theme(); } });
     });
-    track.addEventListener("pointerleave", function () { theme(null); });
-    track.addEventListener("focusout", function (e) { if (!track.contains(e.relatedTarget)) theme(null); });
   }
+  cards.forEach(function (c) {
+    c.addEventListener("focus", function () { hovered = c; theme(); });
+    c.addEventListener("blur", function () { if (hovered === c) { hovered = null; theme(); } });
+  });
   track.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
   prev.onclick = function () { track.scrollBy({ left: -step(), behavior: "smooth" }); };
