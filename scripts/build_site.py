@@ -118,7 +118,7 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 .track.dragging .card{pointer-events:none}
 .card{--w:clamp(280px,30vw,380px);position:relative;flex:0 0 var(--w);height:calc(var(--w) * 1.36);
   scroll-snap-align:start;border-radius:32px;background:var(--tile);overflow:hidden;isolation:isolate;
-  display:flex;flex-direction:column;justify-content:space-between;padding:28px;text-decoration:none;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:28px;text-decoration:none;
   -webkit-user-drag:none;opacity:0;animation:fade .9s var(--ease) forwards;animation-delay:calc(var(--i) * 90ms + 150ms);
   transition:box-shadow .5s var(--ease)}
 @keyframes fade{to{opacity:1}}
@@ -126,12 +126,12 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 @keyframes slide{from{transform:translateX(48px)}}
 .card:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
 @media (max-width:680px){.card{--w:78vw}}
-.top{display:flex;justify-content:flex-end}
+.info{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .go{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;
   transition:transform .5s var(--ease)}
 .go svg{width:18px;height:18px}
 .card:hover .go{transform:rotate(45deg)}
-.wheel{position:absolute;z-index:-1;width:76%;aspect-ratio:1;right:-22%;top:14%;
+.wheel{position:absolute;z-index:-1;width:80%;aspect-ratio:1;right:-24%;top:7%;
   transition:transform 1.4s var(--ease)}
 .wheel svg{width:100%;height:100%;display:block;animation:idle 60s linear infinite}
 @keyframes idle{to{transform:rotate(360deg)}}
@@ -331,9 +331,8 @@ def main() -> None:
     period = src.get("auditor_reports_submitted_between") or ["-", "-"]
     arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>'
     cards = "\n".join(f"""    <a class="card" href="{slug}/" target="_blank" rel="noopener" draggable="false" style="--i:{i};--c:{color};--on:{on};--hub:#f5f5f7" aria-label="{esc(full)}の監査先をランダムに開く(新しいタブ)">
-      <div class="top"><span class="go" aria-hidden="true">{arrow}</span></div>
       <div class="wheel" aria-hidden="true">{wheel_svg([color])}</div>
-      <div><div class="name">{esc(short)}</div><div class="legal">{esc(full)}</div><div class="num"><b>{n:,}</b>社</div></div>
+      <div class="info"><div><div class="name">{esc(short)}</div><div class="legal">{esc(full)}</div><div class="num"><b>{n:,}</b>社</div></div><span class="go" aria-hidden="true">{arrow}</span></div>
     </a>""" for i, (slug, full, short, color, on, total, n) in enumerate(rows))
 
     done = sum(1 for c in companies if c.get("auditor"))
