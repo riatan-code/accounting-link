@@ -27,12 +27,15 @@ REDIRECT_PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{short}の監査先をランダム表示 | {site}</title>
+<title>{short} | {site}</title>
 <meta name="description" content="{full}が監査する上場企業から1社をランダムに選び、Wikipediaの記事を開きます。">
-<meta property="og:title" content="{short}の監査先をランダム表示">
-<meta property="og:description" content="{full}が監査する上場企業{count}社から1社をランダムに選び、Wikipediaの記事を開きます。">
+<meta property="og:title" content="{short} | {site}">
+<meta property="og:url" content="https://riatan-code.github.io/accounting-link/{slug}/">
+<meta property="og:image" content="https://riatan-code.github.io/accounting-link/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 (function () {{
   var T = {titles};
@@ -62,8 +65,12 @@ INDEX_TEMPLATE = """<!doctype html>
 <title>__SITE__ | 4大監査法人の監査先をランダムに企業研究</title>
 <meta name="description" content="4大監査法人の監査先上場企業から1社をランダムに選び、Wikipediaの記事を開きます。">
 <meta property="og:title" content="__SITE__">
-<meta property="og:description" content="4大監査法人の監査先上場企業から1社をランダムに選び、Wikipediaの記事を開きます。">
+<meta property="og:url" content="https://riatan-code.github.io/accounting-link/">
+<meta property="og:image" content="https://riatan-code.github.io/accounting-link/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%2386BC25'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%231E49E2'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23FFE600'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23FD5108'/%3E%3C/svg%3E">
@@ -71,17 +78,18 @@ INDEX_TEMPLATE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
-:root{--fg:#1d1d1f;--sub:#6e6e73;--faint:#86868b;--tile:#f5f5f7;--line:#d2d2d7;--ring:#0071e3}
+:root{--fg:#1d1d1f;--sub:#6e6e73;--faint:#86868b;--tile:#f5f5f7;--line:#d2d2d7;--ring:#0071e3;
+  --gutter:max(22px,calc((100vw - 1100px) / 2 + 22px));--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--fg);
+body{margin:0;background:#fff;color:var(--fg);overflow-x:hidden;
   font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
   line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ring);outline-offset:4px;border-radius:8px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.wrap{padding:0 var(--gutter)}
 
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.8);
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.8);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border-bottom:1px solid rgba(0,0,0,.08)}
 header .wrap{height:52px;display:flex;align-items:center;justify-content:space-between}
@@ -91,43 +99,80 @@ header .wrap{height:52px;display:flex;align-items:center;justify-content:space-b
 nav a{font-size:13px;color:var(--sub);text-decoration:none}
 nav a:hover{color:var(--fg)}
 
-.hero{padding:96px 0 56px;text-align:center}
-h1{font-size:clamp(44px,8vw,80px);line-height:1.05;letter-spacing:-.035em;margin:0 0 16px;font-weight:700}
-.lead{font-size:clamp(17px,2.4vw,21px);color:var(--sub);margin:0;letter-spacing:-.01em}
-.status{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
-.status .bar{width:96px;height:3px;border-radius:3px;background:#e8e8ed;overflow:hidden}
+.hero{padding-top:88px;padding-bottom:48px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin:0;font-weight:700}
+.lead{font-size:clamp(16px,2vw,19px);color:var(--sub);margin:20px 0 0;letter-spacing:-.01em}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--sub);text-align:right;padding-bottom:6px}
+.meta b{font-size:28px;font-weight:600;color:var(--fg);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.status .bar{width:64px;height:3px;border-radius:3px;background:#e8e8ed;overflow:hidden}
 .status .bar i{display:block;height:100%;background:var(--fg)}
+@media (max-width:680px){.hero{padding-top:56px;padding-bottom:32px}.meta{align-items:flex-start;text-align:left}}
 
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding-bottom:96px}
-@media (max-width:680px){.grid{grid-template-columns:1fr;gap:14px}.hero{padding:64px 0 40px}}
-.card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
-  min-height:240px;padding:32px;border-radius:28px;background:var(--tile);text-decoration:none;
-  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.card::after{content:"";position:absolute;z-index:-1;width:320px;height:320px;right:-120px;bottom:-140px;border-radius:50%;
-  background:radial-gradient(closest-side,var(--c),transparent);opacity:.22;transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.card:hover{transform:scale(1.015);box-shadow:0 20px 40px -24px rgba(0,0,0,.25)}
-.card:hover::after{opacity:.42;transform:scale(1.25)}
-.card:focus-visible{border-radius:28px}
-.head{display:flex;align-items:center;gap:10px}
-.swatch{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(0,0,0,.1);flex:none}
-.name{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.legal{display:block;font-size:13px;color:var(--sub);margin-top:8px}
-.foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:40px}
-.num{font-size:48px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.num small{font-size:15px;font-weight:500;color:var(--sub);letter-spacing:0;margin-left:4px}
-.go{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--on);flex:none;
-  display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+/* ---- 横に流れるカード ---- */
+.track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  padding:8px var(--gutter) 28px;scroll-padding-inline:var(--gutter);scrollbar-width:none;cursor:grab;
+  -webkit-user-select:none;user-select:none}
+.track::-webkit-scrollbar{display:none}
+.track.dragging{cursor:grabbing;scroll-snap-type:none}
+.track.dragging .card{pointer-events:none}
+.card{--w:clamp(280px,30vw,380px);position:relative;flex:0 0 var(--w);height:calc(var(--w) * 1.36);
+  scroll-snap-align:start;border-radius:32px;background:var(--tile);overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:space-between;padding:28px;text-decoration:none;
+  -webkit-user-drag:none;opacity:0;animation:fade .9s var(--ease) forwards;animation-delay:calc(var(--i) * 90ms + 150ms);
+  transition:box-shadow .5s var(--ease)}
+@keyframes fade{to{opacity:1}}
+.card>*{animation:slide 1s var(--ease) backwards;animation-delay:calc(var(--i) * 90ms + 150ms)}
+@keyframes slide{from{transform:translateX(48px)}}
+.card:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
+@media (max-width:680px){.card{--w:78vw}}
+.top{display:flex;justify-content:space-between;align-items:center}
+.idx{font-size:13px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.go{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;
+  transition:transform .5s var(--ease)}
 .go svg{width:18px;height:18px}
-.card:hover .go{transform:translate(2px,-2px)}
+.card:hover .go{transform:rotate(45deg)}
+.wheel{position:absolute;z-index:-1;width:76%;aspect-ratio:1;right:-22%;top:14%;
+  transition:transform 1.4s var(--ease)}
+.wheel svg{width:100%;height:100%;display:block;animation:idle 60s linear infinite}
+@keyframes idle{to{transform:rotate(360deg)}}
+.card:hover .wheel{transform:rotate(150deg) scale(1.04)}
+.name{font-size:clamp(30px,3.2vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.legal{font-size:13px;color:var(--sub);margin-top:8px}
+.num{margin-top:18px;font-size:15px;color:var(--sub)}
+.num b{font-size:22px;font-weight:600;color:var(--fg);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:2px}
+.card.lucky{background:#1d1d1f;color:#f5f5f7}
+.card.lucky .legal,.card.lucky .num{color:#a1a1a6}
+.card.lucky .idx{color:#6e6e73}
+.card.lucky .go{background:#f5f5f7;color:#1d1d1f}
+
+.controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:96px}
+.progress{flex:1;max-width:320px;height:2px;background:#e8e8ed;border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;width:25%;background:var(--fg);border-radius:2px;transform-origin:left;transition:transform .2s linear}
+.counter{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:56px}
+.left{display:flex;align-items:center;gap:20px;flex:1}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--tile);color:var(--fg);cursor:pointer;
+  display:grid;place-items:center;transition:background .2s,opacity .2s}
+.arrows button:hover{background:#e8e8ed}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{width:18px;height:18px}
+
+/* デスクトップ: カーソルに追従するラベル */
+.cursor{--x:-200px;--y:-200px;position:fixed;left:0;top:0;z-index:30;pointer-events:none;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+  background:var(--cc,#1d1d1f);color:var(--co,#fff);display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:-.01em;
+  transform:translate(var(--x),var(--y)) scale(0);transition:transform .35s var(--ease),background .3s,color .3s}
+.cursor.on{transform:translate(var(--x),var(--y)) scale(1)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
 
 footer{background:var(--tile);padding:40px 0 48px;font-size:12px;color:var(--sub)}
 footer h2{font-size:12px;font-weight:600;color:var(--fg);margin:0 0 14px}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0;line-height:1.6}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0;line-height:1.6;max-width:1056px}
 dt{color:var(--faint)}
 dd{margin:0}
 @media (max-width:680px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
-.fine{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--faint)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.fine{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);max-width:1056px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1}}
 </style>
 </head>
 <body>
@@ -137,14 +182,26 @@ dd{margin:0}
     <nav><a href="#about">データについて</a></nav>
   </div>
 </header>
-<main class="wrap">
-  <section class="hero">
-    <h1>__SITE__</h1>
-    <p class="lead">4大監査法人の監査先から、1社をランダムにWikipediaで。</p>
-    __STATUS__
+<main>
+  <section class="hero wrap">
+    <div>
+      <h1>__SITE__</h1>
+      <p class="lead">4大監査法人の監査先から、1社をランダムにWikipediaで。</p>
+    </div>
+    <div class="meta"><b>__TOTAL__</b><span>社の上場企業から抽選</span>__STATUS__</div>
   </section>
-  <div class="grid">
+  <div class="track" id="track" tabindex="0" aria-label="監査法人を選ぶ">
 __CARDS__
+  </div>
+  <div class="controls wrap">
+    <div class="left">
+      <span class="counter" id="counter">01 / 05</span>
+      <span class="progress" aria-hidden="true"><i id="bar"></i></span>
+    </div>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" id="next" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
   </div>
 </main>
 <footer id="about">
@@ -160,9 +217,103 @@ __CARDS__
     <p class="fine">最終更新 __UPDATED__ ・ 個人が公開情報をもとに作成した非公式サイトです。各監査法人とは関係ありません。</p>
   </div>
 </footer>
+<div class="cursor" id="cursor" aria-hidden="true">Spin</div>
+<script>
+(function () {
+  var track = document.getElementById("track"), cards = [].slice.call(track.querySelectorAll(".card"));
+  var bar = document.getElementById("bar"), counter = document.getElementById("counter");
+  var prev = document.getElementById("prev"), next = document.getElementById("next");
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function step() { return cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 20); }
+
+  // スクロール位置を表示に反映
+  function update() {
+    var max = track.scrollWidth - track.clientWidth, r = max > 0 ? track.scrollLeft / max : 0;
+    var vis = track.clientWidth / track.scrollWidth;
+    bar.style.width = (vis * 100) + "%";
+    bar.style.transform = "translateX(" + (r * (1 / vis - 1) * 100) + "%)";
+    var i = Math.min(cards.length - 1, Math.round(track.scrollLeft / step()));
+    if (track.scrollLeft >= max - 2) i = cards.length - 1;
+    counter.textContent = pad(i + 1) + " / " + pad(cards.length);
+    prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max - 2;
+  }
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  prev.onclick = function () { track.scrollBy({ left: -step(), behavior: "smooth" }); };
+  next.onclick = function () { track.scrollBy({ left: step(), behavior: "smooth" }); };
+  track.addEventListener("keydown", function (e) {
+    if (e.target !== track) return;
+    if (e.key === "ArrowRight") { next.onclick(); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { prev.onclick(); e.preventDefault(); }
+  });
+
+  // マウスでつかんで横に動かす(タッチは標準のスワイプ)
+  var down = false, moved = false, sx = 0, sl = 0;
+  track.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!down) return;
+    var dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add("dragging"); }
+    if (moved) track.scrollLeft = sl - dx;
+  });
+  window.addEventListener("pointerup", function () {
+    if (!down) return; down = false;
+    if (moved) {
+      var target = Math.round(track.scrollLeft / step()) * step(), from = track.scrollLeft;
+      track.classList.remove("dragging"); track.scrollLeft = from;
+      track.scrollTo({ left: target, behavior: "smooth" });
+    }
+  });
+  track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+  track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+  // どれか1つ: 4法人から均等に選んで開く
+  var lucky = track.querySelector(".lucky");
+  if (lucky) lucky.addEventListener("click", function (e) {
+    e.preventDefault();
+    var s = lucky.dataset.slugs.split(","), b = new Uint32Array(1); crypto.getRandomValues(b);
+    window.open(s[b[0] % s.length] + "/", "_blank", "noopener");
+  });
+
+  // カーソル追従ラベル
+  var cur = document.getElementById("cursor");
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    window.addEventListener("pointermove", function (e) {
+      cur.style.setProperty("--x", e.clientX + "px"); cur.style.setProperty("--y", e.clientY + "px");
+    });
+    cards.forEach(function (c) {
+      c.addEventListener("pointerenter", function () {
+        var cs = getComputedStyle(c);
+        cur.style.setProperty("--cc", cs.getPropertyValue("--c")); cur.style.setProperty("--co", cs.getPropertyValue("--on"));
+        cur.classList.add("on");
+      });
+      c.addEventListener("pointerleave", function () { cur.classList.remove("on"); });
+    });
+  }
+  update();
+})();
+</script>
 </body>
 </html>
 """
+
+
+def wheel_svg(colors: list[str], n: int = 12) -> str:
+    """ルーレット盤のSVG。colors を順に使い、1色なら濃淡を交互にする。"""
+    import math
+    parts = []
+    for i in range(n):
+        a0, a1 = 2 * math.pi * i / n - math.pi / 2, 2 * math.pi * (i + 1) / n - math.pi / 2
+        x0, y0 = 100 + 100 * math.cos(a0), 100 + 100 * math.sin(a0)
+        x1, y1 = 100 + 100 * math.cos(a1), 100 + 100 * math.sin(a1)
+        color = colors[i % len(colors)]
+        op = (1 if i % 2 == 0 else .35) if len(colors) == 1 else 1
+        parts.append(f'<path d="M100 100L{x0:.2f} {y0:.2f}A100 100 0 0 1 {x1:.2f} {y1:.2f}Z" fill="{color}" fill-opacity="{op}"/>')
+    return ('<svg viewBox="0 0 200 200">' + "".join(parts)
+            + '<circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg>')
 
 
 def esc(s) -> str:
@@ -181,7 +332,7 @@ def main() -> None:
         if not targets:
             raise SystemExit(f"{slug} の抽選対象が0社です。データを確認してください。")
         page = REDIRECT_PAGE.format(
-            short=esc(short), full=esc(full), site=esc(SITE_NAME), count=len(targets),
+            short=esc(short), full=esc(full), site=esc(SITE_NAME), count=len(targets), slug=slug,
             titles=json.dumps(targets, ensure_ascii=False).replace("</", "<\\/"))
         (DOCS / slug).mkdir(parents=True, exist_ok=True)
         (DOCS / slug / "index.html").write_text(page, encoding="utf-8")
@@ -200,13 +351,18 @@ def main() -> None:
                    ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     period = src.get("auditor_reports_submitted_between") or ["-", "-"]
-    cards = "\n".join(f"""    <a class="card" href="{slug}/" target="_blank" rel="noopener" style="--c:{color};--on:{on}" aria-label="{esc(full)}の監査先をランダムに開く(新しいタブ)">
-      <div><div class="head"><span class="swatch" aria-hidden="true"></span><span class="name">{esc(short)}</span></div><span class="legal">{esc(full)}</span></div>
-      <div class="foot">
-        <div class="num">{n:,}<small>社</small></div>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      </div>
-    </a>""" for slug, full, short, color, on, total, n in rows)
+    arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>'
+    cards = "\n".join(f"""    <a class="card" href="{slug}/" target="_blank" rel="noopener" draggable="false" style="--i:{i};--c:{color};--on:{on};--hub:#f5f5f7" aria-label="{esc(full)}の監査先をランダムに開く(新しいタブ)">
+      <div class="top"><span class="idx">{i + 1:02d}</span><span class="go" aria-hidden="true">{arrow}</span></div>
+      <div class="wheel" aria-hidden="true">{wheel_svg([color])}</div>
+      <div><div class="name">{esc(short)}</div><div class="legal">{esc(full)}</div><div class="num"><b>{n:,}</b>社</div></div>
+    </a>""" for i, (slug, full, short, color, on, total, n) in enumerate(rows))
+    cards += f"""
+    <a class="card lucky" href="./" draggable="false" data-slugs="{','.join(r[0] for r in rows)}" style="--i:{len(rows)};--c:#f5f5f7;--on:#1d1d1f;--hub:#1d1d1f" aria-label="4法人のどれかからランダムに開く(新しいタブ)">
+      <div class="top"><span class="idx">{len(rows) + 1:02d}</span><span class="go" aria-hidden="true">{arrow}</span></div>
+      <div class="wheel" aria-hidden="true">{wheel_svg([r[3] for r in rows])}</div>
+      <div><div class="name">Any firm</div><div class="legal">4法人のどこかから</div><div class="num"><b>{sum(r[6] for r in rows):,}</b>社</div></div>
+    </a>"""
 
     done = sum(1 for c in companies if c.get("auditor"))
     need = sum(1 for c in companies if c.get("report")) or 1
@@ -217,7 +373,7 @@ def main() -> None:
         status = (f'<div class="status" role="progressbar" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100" aria-label="データ更新の進み具合">'
                   f'<span>データ更新中</span><span class="bar"><i style="width:{pct}%"></i></span><span>{pct}%</span></div>')
     index = (INDEX_TEMPLATE
-             .replace("__STATUS__", status).replace("__CARDS__", cards)
+             .replace("__STATUS__", status).replace("__TOTAL__", f"{sum(r[6] for r in rows):,}").replace("__CARDS__", cards)
              .replace("__SRC_LISTED__", esc(src["listed_companies"])).replace("__SRC_AUDITOR__", esc(src["auditor"]))
              .replace("__SRC_WIKI__", esc(src["wikipedia"])).replace("__P0__", esc(period[0])).replace("__P1__", esc(period[1]))
              .replace("__UPDATED__", esc(data["generated_at"][:16].replace("T", " ")))
