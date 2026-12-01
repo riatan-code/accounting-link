@@ -126,8 +126,7 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 @keyframes slide{from{transform:translateX(48px)}}
 .card:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
 @media (max-width:680px){.card{--w:78vw}}
-.top{display:flex;justify-content:space-between;align-items:center}
-.idx{font-size:13px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.top{display:flex;justify-content:flex-end}
 .go{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;
   transition:transform .5s var(--ease)}
 .go svg{width:18px;height:18px}
@@ -142,11 +141,9 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 .num{margin-top:18px;font-size:15px;color:var(--sub)}
 .num b{font-size:22px;font-weight:600;color:var(--fg);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:2px}
 
-.controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:96px}
-.progress{flex:1;max-width:320px;height:2px;background:#e8e8ed;border-radius:2px;overflow:hidden}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:4px;padding-bottom:96px}
+.progress{flex:1;max-width:240px;height:2px;background:#e8e8ed;border-radius:2px;overflow:hidden}
 .progress i{display:block;height:100%;width:25%;background:var(--fg);border-radius:2px;transform-origin:left;transition:transform .2s linear}
-.counter{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:56px}
-.left{display:flex;align-items:center;gap:20px;flex:1}
 .arrows{display:flex;gap:10px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--tile);color:var(--fg);cursor:pointer;
   display:grid;place-items:center;transition:background .2s,opacity .2s}
@@ -190,10 +187,7 @@ dd{margin:0}
 __CARDS__
   </div>
   <div class="controls wrap">
-    <div class="left">
-      <span class="counter" id="counter">01 / 04</span>
-      <span class="progress" aria-hidden="true"><i id="bar"></i></span>
-    </div>
+    <span class="progress" aria-hidden="true"><i id="bar"></i></span>
     <div class="arrows">
       <button type="button" id="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button type="button" id="next" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -217,9 +211,8 @@ __CARDS__
 <script>
 (function () {
   var track = document.getElementById("track"), cards = [].slice.call(track.querySelectorAll(".card"));
-  var bar = document.getElementById("bar"), counter = document.getElementById("counter");
+  var bar = document.getElementById("bar");
   var prev = document.getElementById("prev"), next = document.getElementById("next");
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function step() { return cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 20); }
 
   // スクロール位置を表示に反映
@@ -228,9 +221,6 @@ __CARDS__
     var vis = track.clientWidth / track.scrollWidth;
     bar.style.width = (vis * 100) + "%";
     bar.style.transform = "translateX(" + (r * (1 / vis - 1) * 100) + "%)";
-    var i = Math.min(cards.length - 1, Math.round(track.scrollLeft / step()));
-    if (track.scrollLeft >= max - 2) i = cards.length - 1;
-    counter.textContent = pad(i + 1) + " / " + pad(cards.length);
     prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max - 2;
   }
   track.addEventListener("scroll", update, { passive: true });
@@ -341,7 +331,7 @@ def main() -> None:
     period = src.get("auditor_reports_submitted_between") or ["-", "-"]
     arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>'
     cards = "\n".join(f"""    <a class="card" href="{slug}/" target="_blank" rel="noopener" draggable="false" style="--i:{i};--c:{color};--on:{on};--hub:#f5f5f7" aria-label="{esc(full)}の監査先をランダムに開く(新しいタブ)">
-      <div class="top"><span class="idx">{i + 1:02d}</span><span class="go" aria-hidden="true">{arrow}</span></div>
+      <div class="top"><span class="go" aria-hidden="true">{arrow}</span></div>
       <div class="wheel" aria-hidden="true">{wheel_svg([color])}</div>
       <div><div class="name">{esc(short)}</div><div class="legal">{esc(full)}</div><div class="num"><b>{n:,}</b>社</div></div>
     </a>""" for i, (slug, full, short, color, on, total, n) in enumerate(rows))

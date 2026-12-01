@@ -67,8 +67,7 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 @keyframes slide{from{transform:translateX(48px)}}
 .card:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
 @media (max-width:680px){.card{--w:78vw}}
-.top{display:flex;justify-content:space-between;align-items:center}
-.idx{font-size:13px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.top{display:flex;justify-content:flex-end}
 .go{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;
   transition:transform .5s var(--ease)}
 .go svg{width:18px;height:18px}
@@ -83,11 +82,9 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 .num{margin-top:18px;font-size:15px;color:var(--sub)}
 .num b{font-size:22px;font-weight:600;color:var(--fg);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:2px}
 
-.controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:96px}
-.progress{flex:1;max-width:320px;height:2px;background:#e8e8ed;border-radius:2px;overflow:hidden}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:4px;padding-bottom:96px}
+.progress{flex:1;max-width:240px;height:2px;background:#e8e8ed;border-radius:2px;overflow:hidden}
 .progress i{display:block;height:100%;width:25%;background:var(--fg);border-radius:2px;transform-origin:left;transition:transform .2s linear}
-.counter{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:56px}
-.left{display:flex;align-items:center;gap:20px;flex:1}
 .arrows{display:flex;gap:10px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--tile);color:var(--fg);cursor:pointer;
   display:grid;place-items:center;transition:background .2s,opacity .2s}
@@ -129,31 +126,28 @@ dd{margin:0}
   </section>
   <div class="track" id="track" tabindex="0" aria-label="監査法人を選ぶ">
     <a class="card" href="tohmatsu/" target="_blank" rel="noopener" draggable="false" style="--i:0;--c:#86BC25;--on:#0a0a0a;--hub:#f5f5f7" aria-label="有限責任監査法人トーマツの監査先をランダムに開く(新しいタブ)">
-      <div class="top"><span class="idx">01</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="top"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
       <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#86BC25" fill-opacity="0.35"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
       <div><div class="name">トーマツ</div><div class="legal">有限責任監査法人トーマツ</div><div class="num"><b>587</b>社</div></div>
     </a>
     <a class="card" href="azsa/" target="_blank" rel="noopener" draggable="false" style="--i:1;--c:#1E49E2;--on:#ffffff;--hub:#f5f5f7" aria-label="有限責任 あずさ監査法人の監査先をランダムに開く(新しいタブ)">
-      <div class="top"><span class="idx">02</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="top"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
       <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#1E49E2" fill-opacity="0.35"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
       <div><div class="name">あずさ</div><div class="legal">有限責任 あずさ監査法人</div><div class="num"><b>493</b>社</div></div>
     </a>
     <a class="card" href="ey/" target="_blank" rel="noopener" draggable="false" style="--i:2;--c:#FFE600;--on:#0a0a0a;--hub:#f5f5f7" aria-label="EY新日本有限責任監査法人の監査先をランダムに開く(新しいタブ)">
-      <div class="top"><span class="idx">03</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="top"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
       <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#FFE600" fill-opacity="0.35"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
       <div><div class="name">EY新日本</div><div class="legal">EY新日本有限責任監査法人</div><div class="num"><b>627</b>社</div></div>
     </a>
     <a class="card" href="pwc/" target="_blank" rel="noopener" draggable="false" style="--i:3;--c:#FD5108;--on:#ffffff;--hub:#f5f5f7" aria-label="PwC Japan有限責任監査法人の監査先をランダムに開く(新しいタブ)">
-      <div class="top"><span class="idx">04</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="top"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
       <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#FD5108" fill-opacity="0.35"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
       <div><div class="name">PwC Japan</div><div class="legal">PwC Japan有限責任監査法人</div><div class="num"><b>153</b>社</div></div>
     </a>
   </div>
   <div class="controls wrap">
-    <div class="left">
-      <span class="counter" id="counter">01 / 04</span>
-      <span class="progress" aria-hidden="true"><i id="bar"></i></span>
-    </div>
+    <span class="progress" aria-hidden="true"><i id="bar"></i></span>
     <div class="arrows">
       <button type="button" id="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button type="button" id="next" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -177,9 +171,8 @@ dd{margin:0}
 <script>
 (function () {
   var track = document.getElementById("track"), cards = [].slice.call(track.querySelectorAll(".card"));
-  var bar = document.getElementById("bar"), counter = document.getElementById("counter");
+  var bar = document.getElementById("bar");
   var prev = document.getElementById("prev"), next = document.getElementById("next");
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function step() { return cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 20); }
 
   // スクロール位置を表示に反映
@@ -188,9 +181,6 @@ dd{margin:0}
     var vis = track.clientWidth / track.scrollWidth;
     bar.style.width = (vis * 100) + "%";
     bar.style.transform = "translateX(" + (r * (1 / vis - 1) * 100) + "%)";
-    var i = Math.min(cards.length - 1, Math.round(track.scrollLeft / step()));
-    if (track.scrollLeft >= max - 2) i = cards.length - 1;
-    counter.textContent = pad(i + 1) + " / " + pad(cards.length);
     prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max - 2;
   }
   track.addEventListener("scroll", update, { passive: true });
