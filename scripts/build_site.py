@@ -181,7 +181,7 @@ dd{margin:0}
       <h1>__SITE__</h1>
       <p class="lead">4大監査法人の監査先から、1社をランダムにWikipediaで。</p>
     </div>
-    <div class="meta"><b>__TOTAL__</b><span>社の上場企業から抽選</span>__STATUS__</div>
+    <div class="meta"><b id="total" aria-label="__TOTAL__">__TOTAL__</b><span>社の上場企業から抽選</span>__STATUS__</div>
   </section>
   <div class="track" id="track" tabindex="0" aria-label="監査法人を選ぶ">
 __CARDS__
@@ -255,6 +255,22 @@ __CARDS__
   });
   track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
   track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+  // 合計社数: スロットのように各桁が回り、左の桁から順に止まる
+  var tot = document.getElementById("total"), goal = tot.textContent;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var t0 = Date.now(), n = goal.replace(/\D/g, "").length;
+    setTimeout(function () { tot.textContent = goal; }, 450 + n * 260 + 100);  // 必ず最終値で止める
+    (function spin() {
+      var t = Date.now() - t0, k = 0, done = true;
+      tot.textContent = goal.replace(/\d/g, function (d) {
+        var stop = 450 + (k++) * 260;
+        if (t >= stop) return d;
+        done = false; return String(Math.floor(Math.random() * 10));
+      });
+      if (!done) setTimeout(spin, 45);
+    })();
+  }
 
   // カーソル追従ラベル
   var cur = document.getElementById("cursor");
