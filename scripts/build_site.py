@@ -100,10 +100,12 @@ nav a{font-size:13px;color:var(--sub);text-decoration:none}
 nav a:hover{color:var(--fg)}
 
 .hero{padding-top:88px;padding-bottom:48px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
-h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin:0;font-weight:700}
-.lead{font-size:clamp(16px,2vw,19px);color:var(--sub);margin:20px 0 0;letter-spacing:-.01em}
-.meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--sub);text-align:right;padding-bottom:6px}
-.meta b{font-size:28px;font-weight:600;color:var(--fg);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.045em;margin:0;font-weight:700}
+.lead{font-size:clamp(15px,1.7vw,18px);color:var(--sub);margin:20px 0 0;letter-spacing:-.01em}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:13px;color:var(--sub);text-align:right;padding-bottom:4px}
+.stat{display:flex;align-items:baseline;gap:6px;line-height:1}
+.stat b{font-size:clamp(44px,5.6vw,68px);font-weight:600;color:var(--fg);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.stat span{font-size:clamp(16px,1.8vw,20px);font-weight:500;color:var(--fg)}
 .status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .status .bar{width:64px;height:3px;border-radius:3px;background:#e8e8ed;overflow:hidden}
 .status .bar i{display:block;height:100%;background:var(--fg)}
@@ -133,9 +135,8 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 .card:hover .go{transform:rotate(45deg)}
 .wheel{position:absolute;z-index:-1;width:80%;aspect-ratio:1;right:-24%;top:7%;
   transition:transform 1.4s var(--ease)}
-.wheel svg{width:100%;height:100%;display:block;animation:idle 60s linear infinite}
+.wheel svg{width:100%;height:100%;display:block;animation:idle 14s linear infinite}
 @keyframes idle{to{transform:rotate(360deg)}}
-.card:hover .wheel{transform:rotate(150deg) scale(1.04)}
 .name{font-size:clamp(30px,3.2vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
 .legal{font-size:13px;color:var(--sub);margin-top:8px}
 .num{margin-top:18px;font-size:15px;color:var(--sub)}
@@ -181,7 +182,7 @@ dd{margin:0}
       <h1>__SITE__</h1>
       <p class="lead">4大監査法人の監査先から、1社をランダムにWikipediaで。</p>
     </div>
-    <div class="meta"><b id="total" aria-label="__TOTAL__">__TOTAL__</b><span>社の上場企業から抽選</span>__STATUS__</div>
+    <div class="meta"><div class="stat"><b id="total" aria-label="__TOTAL__社">__TOTAL__</b><span>社</span></div><span>抽選対象の上場企業</span>__STATUS__</div>
   </section>
   <div class="track" id="track" tabindex="0" aria-label="監査法人を選ぶ">
 __CARDS__
@@ -256,19 +257,16 @@ __CARDS__
   track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
   track.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
-  // 合計社数: スロットのように各桁が回り、左の桁から順に止まる
-  var tot = document.getElementById("total"), goal = tot.textContent;
+  // 合計社数: 0から高速でカウントアップし、減速して最終値で止まる
+  var tot = document.getElementById("total"), goal = parseInt(tot.textContent.replace(/\D/g, ""), 10);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var t0 = Date.now(), n = goal.replace(/\D/g, "").length;
-    setTimeout(function () { tot.textContent = goal; }, 450 + n * 260 + 100);  // 必ず最終値で止める
-    (function spin() {
-      var t = Date.now() - t0, k = 0, done = true;
-      tot.textContent = goal.replace(/\d/g, function (d) {
-        var stop = 450 + (k++) * 260;
-        if (t >= stop) return d;
-        done = false; return String(Math.floor(Math.random() * 10));
-      });
-      if (!done) setTimeout(spin, 45);
+    var dur = 1800, t0 = Date.now() + 200, fmt = function (v) { return v.toLocaleString("en-US"); };
+    tot.textContent = "0";
+    setTimeout(function () { tot.textContent = fmt(goal); }, dur + 400);  // 必ず最終値で止める
+    (function tick() {
+      var p = Math.min(1, Math.max(0, (Date.now() - t0) / dur));
+      tot.textContent = fmt(Math.round(goal * (p === 1 ? 1 : 1 - Math.pow(2, -10 * p))));
+      if (p < 1) setTimeout(tick, 16);
     })();
   }
 
