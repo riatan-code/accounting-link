@@ -102,7 +102,11 @@ nav a:hover{color:var(--fg)}
 .hero{padding-top:88px;padding-bottom:48px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
 h1{font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.045em;margin:0;font-weight:700}
 .lead{font-size:clamp(15px,1.7vw,18px);color:var(--sub);margin:20px 0 0;letter-spacing:-.01em}
-.meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:13px;color:var(--sub);text-align:right;padding-bottom:4px}
+.meta{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:13px;color:var(--sub);text-align:right;padding-bottom:4px}
+.meta::before{content:"";position:absolute;z-index:-1;inset:-6px -16px;background:radial-gradient(closest-side,rgba(255,255,255,.9) 35%,rgba(255,255,255,0));pointer-events:none}
+.orb{position:absolute;z-index:-2;left:50%;top:42%;width:min(560px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 1s}
+.orb.ready{opacity:1}
+@media (max-width:680px){.orb{width:340px;left:calc(100vw - 22px - 120px)}}
 .stat{display:flex;align-items:baseline;gap:6px;line-height:1}
 .stat b{font-size:clamp(44px,5.6vw,68px);font-weight:600;color:var(--fg);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .stat span{font-size:clamp(16px,1.8vw,20px);font-weight:500;color:var(--fg)}
@@ -176,7 +180,7 @@ dd{margin:0}
       <h1>__SITE__</h1>
       <p class="lead">4大監査法人の監査先から、1社をランダムにWikipediaで。</p>
     </div>
-    <div class="meta"><div class="stat"><b id="total" aria-label="__TOTAL__社">__TOTAL__</b><span>社</span></div><span>抽選対象の上場企業</span>__STATUS__</div>
+    <div class="meta"><canvas class="orb" id="orb" aria-hidden="true" data-colors='__ORB_COLORS__' data-counts='__ORB_COUNTS__'></canvas><div class="stat"><b id="total" aria-label="__TOTAL__社">__TOTAL__</b><span>社</span></div><span>抽選対象の上場企業</span>__STATUS__</div>
   </section>
   <div class="track" id="track" tabindex="0" aria-label="監査法人を選ぶ">
 __CARDS__
@@ -254,6 +258,7 @@ __CARDS__
   var tot = document.getElementById("total"), goal = parseInt(tot.textContent.replace(/\D/g, ""), 10);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var dur = 1800, t0 = Date.now() + 200, fmt = function (v) { return v.toLocaleString("en-US"); };
+    window.AR_T0 = t0; window.AR_DUR = dur;  // 粒の集まる速さを数字と合わせる
     tot.textContent = "0";
     setTimeout(function () { tot.textContent = fmt(goal); }, dur + 400);  // 必ず最終値で止める
     (function tick() {
@@ -265,6 +270,120 @@ __CARDS__
 
   update();
 })();
+</script>
+<script type="module">
+// 抽選対象の企業を1社=1粒の光で表し、合計社数の背後に球体として描く
+const cv = document.getElementById("orb");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+try {
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const colors = JSON.parse(cv.dataset.colors).map(hex), counts = JSON.parse(cv.dataset.counts);
+  const N = counts.reduce((a, b) => a + b, 0);
+
+  // 法人の並びをシャッフルして球面に混ぜる。出現順も別にシャッフルする
+  const firm = [];
+  counts.forEach((c, f) => { for (let i = 0; i < c; i++) firm.push(f); });
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  shuffle(firm);
+  const order = shuffle([...Array(N).keys()]);
+  const pos = new Float32Array(N * 3), start = new Float32Array(N * 3), col = new Float32Array(N * 3);
+  const aFirm = new Float32Array(N), aOrder = new Float32Array(N), aRand = new Float32Array(N);
+  const byFirm = colors.map(() => []);
+  for (let i = 0; i < N; i++) {
+    const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = i * 2.399963, k = 1 + (Math.random() - 0.5) * 0.07;
+    pos.set([Math.cos(th) * r * k, y * k, Math.sin(th) * r * k], i * 3);
+    const u = Math.random() * 2 - 1, ph = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u), d = 3 + Math.random() * 4;
+    start.set([Math.cos(ph) * s * d, u * d, Math.sin(ph) * s * d], i * 3);
+    col.set(colors[firm[i]], i * 3);
+    aFirm[i] = firm[i]; aOrder[i] = order[i]; aRand[i] = Math.random();
+    byFirm[firm[i]].push(order[i]);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("aStart", new THREE.BufferAttribute(start, 3));
+  geo.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+  geo.setAttribute("aFirm", new THREE.BufferAttribute(aFirm, 1));
+  geo.setAttribute("aOrder", new THREE.BufferAttribute(aOrder, 1));
+  geo.setAttribute("aRand", new THREE.BufferAttribute(aRand, 1));
+
+  const U = { uProg: { value: still ? 1 : 0 }, uTime: { value: 0 }, uN: { value: N }, uHi: { value: -1 }, uHiMix: { value: 0 },
+    uPR: { value: Math.min(devicePixelRatio, 2) }, uSize: { value: 30 }, uPick: { value: -1 }, uPickT: { value: -9 } };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false, premultipliedAlpha: true,
+    vertexShader: `
+      attribute vec3 aStart; attribute vec3 aColor; attribute float aFirm; attribute float aOrder; attribute float aRand;
+      uniform float uProg, uTime, uN, uHi, uHiMix, uPR, uSize, uPick, uPickT;
+      varying vec3 vColor; varying float vAlpha;
+      void main() {
+        float a = clamp((uProg * uN - aOrder) / (uN * 0.12), 0.0, 1.0);
+        a = 1.0 - pow(1.0 - a, 3.0);
+        vec3 p = mix(aStart, position, a);
+        p += normalize(position) * sin(uTime * 1.4 + aRand * 6.2832) * 0.012 * a;
+        float pk = (abs(aOrder - uPick) < 0.5) ? sin(clamp((uTime - uPickT) / 1.4, 0.0, 1.0) * 3.14159) : 0.0;
+        p *= 1.0 + pk * 0.9;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float on = abs(aFirm - uHi) < 0.5 ? 1.0 : 0.0;
+        float hl = mix(1.0, mix(0.1, 1.0, on), uHiMix);
+        float big = mix(1.0, mix(0.8, 1.5, on), uHiMix) * (1.0 + pk * 5.0);
+        gl_PointSize = uSize * uPR * big * (0.6 + aRand * 0.7) / -mv.z;
+        vAlpha = a * max(hl, pk) * mix(0.22, 1.0, smoothstep(-7.6, -5.4, mv.z));
+        vColor = aColor;
+      }`,
+    fragmentShader: `
+      varying vec3 vColor; varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        float al = vAlpha * smoothstep(0.5, 0.32, d);
+        gl_FragColor = vec4(vColor * al, al);
+      }`,
+  });
+  const orb = new THREE.Points(geo, mat);
+  const scene = new THREE.Scene(); scene.add(orb);
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100); cam.position.z = 6.4;
+  const gl = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "low-power" });
+  gl.setPixelRatio(U.uPR.value);
+  const fit = () => { const w = cv.clientWidth, h = cv.clientHeight; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  new ResizeObserver(fit).observe(cv); fit();
+
+  // タイルにマウスを重ねると、その法人の粒だけを強調する。押すと1粒が光って飛び出す
+  let hover = false, px = 0, py = 0;
+  document.querySelectorAll(".track .card").forEach((c, i) => {
+    const on = () => { U.uHi.value = i; hover = true; }, off = () => { hover = false; };
+    c.addEventListener("pointerenter", on); c.addEventListener("pointerleave", off);
+    c.addEventListener("focus", on); c.addEventListener("blur", off);
+    c.addEventListener("click", () => {
+      const list = byFirm[i]; U.uPick.value = list[Math.floor(Math.random() * list.length)]; U.uPickT.value = U.uTime.value;
+    });
+  });
+  addEventListener("pointermove", (e) => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
+  const t0 = window.AR_T0 || 0, dur = window.AR_DUR || 1;
+  let last = performance.now(), ry = 0;
+  const loop = (now) => {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    U.uHiMix.value += ((hover ? 1 : 0) - U.uHiMix.value) * Math.min(1, dt * 8);
+    if (!visible) return;
+    if (!still) {
+      U.uTime.value += dt;
+      const p = Math.min(1, Math.max(0, (Date.now() - t0) / dur));
+      U.uProg.value = p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      ry += dt * 0.16;
+    }
+    orb.rotation.y += (ry + px * 0.6 - orb.rotation.y) * Math.min(1, dt * 4);
+    orb.rotation.x += (0.32 + py * 0.4 - orb.rotation.x) * Math.min(1, dt * 4);
+    gl.render(scene, cam);
+  };
+  requestAnimationFrame(loop);
+  cv.classList.add("ready");
+} catch (e) {
+  cv.remove();  // WebGLが使えない環境では何も表示しない
+}
 </script>
 </body>
 </html>
@@ -336,7 +455,9 @@ def main() -> None:
         status = (f'<div class="status" role="progressbar" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100" aria-label="データ更新の進み具合">'
                   f'<span>データ更新中</span><span class="bar"><i style="width:{pct}%"></i></span><span>{pct}%</span></div>')
     index = (INDEX_TEMPLATE
-             .replace("__STATUS__", status).replace("__TOTAL__", f"{sum(r[6] for r in rows):,}").replace("__CARDS__", cards)
+             .replace("__STATUS__", status)
+             .replace("__ORB_COLORS__", json.dumps([("#F5D000" if r[3] == "#FFE600" else r[3]) for r in rows]))
+             .replace("__ORB_COUNTS__", json.dumps([r[6] for r in rows])).replace("__TOTAL__", f"{sum(r[6] for r in rows):,}").replace("__CARDS__", cards)
              .replace("__SRC_LISTED__", esc(src["listed_companies"])).replace("__SRC_AUDITOR__", esc(src["auditor"]))
              .replace("__SRC_WIKI__", esc(src["wikipedia"])).replace("__P0__", esc(period[0])).replace("__P1__", esc(period[1]))
              .replace("__UPDATED__", esc(data["generated_at"][:16].replace("T", " ")))
