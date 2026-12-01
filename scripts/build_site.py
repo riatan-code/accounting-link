@@ -141,10 +141,6 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 .legal{font-size:13px;color:var(--sub);margin-top:8px}
 .num{margin-top:18px;font-size:15px;color:var(--sub)}
 .num b{font-size:22px;font-weight:600;color:var(--fg);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:2px}
-.card.lucky{background:#1d1d1f;color:#f5f5f7}
-.card.lucky .legal,.card.lucky .num{color:#a1a1a6}
-.card.lucky .idx{color:#6e6e73}
-.card.lucky .go{background:#f5f5f7;color:#1d1d1f}
 
 .controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:96px}
 .progress{flex:1;max-width:320px;height:2px;background:#e8e8ed;border-radius:2px;overflow:hidden}
@@ -195,7 +191,7 @@ __CARDS__
   </div>
   <div class="controls wrap">
     <div class="left">
-      <span class="counter" id="counter">01 / 05</span>
+      <span class="counter" id="counter">01 / 04</span>
       <span class="progress" aria-hidden="true"><i id="bar"></i></span>
     </div>
     <div class="arrows">
@@ -269,14 +265,6 @@ __CARDS__
   });
   track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
   track.addEventListener("dragstart", function (e) { e.preventDefault(); });
-
-  // どれか1つ: 4法人から均等に選んで開く
-  var lucky = track.querySelector(".lucky");
-  if (lucky) lucky.addEventListener("click", function (e) {
-    e.preventDefault();
-    var s = lucky.dataset.slugs.split(","), b = new Uint32Array(1); crypto.getRandomValues(b);
-    window.open(s[b[0] % s.length] + "/", "_blank", "noopener");
-  });
 
   // カーソル追従ラベル
   var cur = document.getElementById("cursor");
@@ -357,12 +345,6 @@ def main() -> None:
       <div class="wheel" aria-hidden="true">{wheel_svg([color])}</div>
       <div><div class="name">{esc(short)}</div><div class="legal">{esc(full)}</div><div class="num"><b>{n:,}</b>社</div></div>
     </a>""" for i, (slug, full, short, color, on, total, n) in enumerate(rows))
-    cards += f"""
-    <a class="card lucky" href="./" draggable="false" data-slugs="{','.join(r[0] for r in rows)}" style="--i:{len(rows)};--c:#f5f5f7;--on:#1d1d1f;--hub:#1d1d1f" aria-label="4法人のどれかからランダムに開く(新しいタブ)">
-      <div class="top"><span class="idx">{len(rows) + 1:02d}</span><span class="go" aria-hidden="true">{arrow}</span></div>
-      <div class="wheel" aria-hidden="true">{wheel_svg([r[3] for r in rows])}</div>
-      <div><div class="name">Any firm</div><div class="legal">4法人のどこかから</div><div class="num"><b>{sum(r[6] for r in rows):,}</b>社</div></div>
-    </a>"""
 
     done = sum(1 for c in companies if c.get("auditor"))
     need = sum(1 for c in companies if c.get("report")) or 1

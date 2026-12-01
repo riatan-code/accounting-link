@@ -82,10 +82,6 @@ h1{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.045em;margin
 .legal{font-size:13px;color:var(--sub);margin-top:8px}
 .num{margin-top:18px;font-size:15px;color:var(--sub)}
 .num b{font-size:22px;font-weight:600;color:var(--fg);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:2px}
-.card.lucky{background:#1d1d1f;color:#f5f5f7}
-.card.lucky .legal,.card.lucky .num{color:#a1a1a6}
-.card.lucky .idx{color:#6e6e73}
-.card.lucky .go{background:#f5f5f7;color:#1d1d1f}
 
 .controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:96px}
 .progress{flex:1;max-width:320px;height:2px;background:#e8e8ed;border-radius:2px;overflow:hidden}
@@ -129,38 +125,33 @@ dd{margin:0}
       <h1>Audit Roulette</h1>
       <p class="lead">4大監査法人の監査先から、1社をランダムにWikipediaで。</p>
     </div>
-    <div class="meta"><b>1,823</b><span>社の上場企業から抽選</span><div class="status" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100" aria-label="データ更新の進み具合"><span>データ更新中</span><span class="bar"><i style="width:94%"></i></span><span>94%</span></div></div>
+    <div class="meta"><b>1,860</b><span>社の上場企業から抽選</span></div>
   </section>
   <div class="track" id="track" tabindex="0" aria-label="監査法人を選ぶ">
     <a class="card" href="tohmatsu/" target="_blank" rel="noopener" draggable="false" style="--i:0;--c:#86BC25;--on:#0a0a0a;--hub:#f5f5f7" aria-label="有限責任監査法人トーマツの監査先をランダムに開く(新しいタブ)">
       <div class="top"><span class="idx">01</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
       <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#86BC25" fill-opacity="0.35"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#86BC25" fill-opacity="0.35"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
-      <div><div class="name">トーマツ</div><div class="legal">有限責任監査法人トーマツ</div><div class="num"><b>577</b>社</div></div>
+      <div><div class="name">トーマツ</div><div class="legal">有限責任監査法人トーマツ</div><div class="num"><b>587</b>社</div></div>
     </a>
     <a class="card" href="azsa/" target="_blank" rel="noopener" draggable="false" style="--i:1;--c:#1E49E2;--on:#ffffff;--hub:#f5f5f7" aria-label="有限責任 あずさ監査法人の監査先をランダムに開く(新しいタブ)">
       <div class="top"><span class="idx">02</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
       <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#1E49E2" fill-opacity="0.35"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#1E49E2" fill-opacity="0.35"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
-      <div><div class="name">あずさ</div><div class="legal">有限責任 あずさ監査法人</div><div class="num"><b>486</b>社</div></div>
+      <div><div class="name">あずさ</div><div class="legal">有限責任 あずさ監査法人</div><div class="num"><b>493</b>社</div></div>
     </a>
     <a class="card" href="ey/" target="_blank" rel="noopener" draggable="false" style="--i:2;--c:#FFE600;--on:#0a0a0a;--hub:#f5f5f7" aria-label="EY新日本有限責任監査法人の監査先をランダムに開く(新しいタブ)">
       <div class="top"><span class="idx">03</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
       <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#FFE600" fill-opacity="0.35"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#FFE600" fill-opacity="0.35"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
-      <div><div class="name">EY新日本</div><div class="legal">EY新日本有限責任監査法人</div><div class="num"><b>613</b>社</div></div>
+      <div><div class="name">EY新日本</div><div class="legal">EY新日本有限責任監査法人</div><div class="num"><b>627</b>社</div></div>
     </a>
     <a class="card" href="pwc/" target="_blank" rel="noopener" draggable="false" style="--i:3;--c:#FD5108;--on:#ffffff;--hub:#f5f5f7" aria-label="PwC Japan有限責任監査法人の監査先をランダムに開く(新しいタブ)">
       <div class="top"><span class="idx">04</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
       <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#FD5108" fill-opacity="0.35"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#FD5108" fill-opacity="0.35"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
-      <div><div class="name">PwC Japan</div><div class="legal">PwC Japan有限責任監査法人</div><div class="num"><b>147</b>社</div></div>
-    </a>
-    <a class="card lucky" href="./" draggable="false" data-slugs="tohmatsu,azsa,ey,pwc" style="--i:4;--c:#f5f5f7;--on:#1d1d1f;--hub:#1d1d1f" aria-label="4法人のどれかからランダムに開く(新しいタブ)">
-      <div class="top"><span class="idx">05</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
-      <div class="wheel" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 100L100.00 0.00A100 100 0 0 1 150.00 13.40Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L150.00 13.40A100 100 0 0 1 186.60 50.00Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L186.60 50.00A100 100 0 0 1 200.00 100.00Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L200.00 100.00A100 100 0 0 1 186.60 150.00Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L186.60 150.00A100 100 0 0 1 150.00 186.60Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L150.00 186.60A100 100 0 0 1 100.00 200.00Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L100.00 200.00A100 100 0 0 1 50.00 186.60Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L50.00 186.60A100 100 0 0 1 13.40 150.00Z" fill="#FD5108" fill-opacity="1"/><path d="M100 100L13.40 150.00A100 100 0 0 1 0.00 100.00Z" fill="#86BC25" fill-opacity="1"/><path d="M100 100L0.00 100.00A100 100 0 0 1 13.40 50.00Z" fill="#1E49E2" fill-opacity="1"/><path d="M100 100L13.40 50.00A100 100 0 0 1 50.00 13.40Z" fill="#FFE600" fill-opacity="1"/><path d="M100 100L50.00 13.40A100 100 0 0 1 100.00 0.00Z" fill="#FD5108" fill-opacity="1"/><circle cx="100" cy="100" r="34" fill="currentColor" style="color:var(--hub)"/></svg></div>
-      <div><div class="name">Any firm</div><div class="legal">4法人のどこかから</div><div class="num"><b>1,823</b>社</div></div>
+      <div><div class="name">PwC Japan</div><div class="legal">PwC Japan有限責任監査法人</div><div class="num"><b>153</b>社</div></div>
     </a>
   </div>
   <div class="controls wrap">
     <div class="left">
-      <span class="counter" id="counter">01 / 05</span>
+      <span class="counter" id="counter">01 / 04</span>
       <span class="progress" aria-hidden="true"><i id="bar"></i></span>
     </div>
     <div class="arrows">
@@ -234,14 +225,6 @@ dd{margin:0}
   });
   track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
   track.addEventListener("dragstart", function (e) { e.preventDefault(); });
-
-  // どれか1つ: 4法人から均等に選んで開く
-  var lucky = track.querySelector(".lucky");
-  if (lucky) lucky.addEventListener("click", function (e) {
-    e.preventDefault();
-    var s = lucky.dataset.slugs.split(","), b = new Uint32Array(1); crypto.getRandomValues(b);
-    window.open(s[b[0] % s.length] + "/", "_blank", "noopener");
-  });
 
   // カーソル追従ラベル
   var cur = document.getElementById("cursor");

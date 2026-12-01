@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-12-01T18:33:11+09:00",
- "complete": false,
+ "complete": true,
  "sources": {
   "listed_companies": "EDINETコードリスト(金融庁) 2026年12月01日現在",
   "auditor": "EDINET API v2 で取得した各社の最新の有価証券報告書(上場直後で未提出の会社は有価証券届出書)に含まれる監査報告書",
@@ -39,7 +39,7 @@
     "submitted": "2026-03-23 10:36",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "Veritas In Silico",
    "wiki_match": "記事名+証券コード"
   },
@@ -87,7 +87,7 @@
     "submitted": "2026-05-27 09:24",
     "period_end": "2026-02-28"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -167,7 +167,7 @@
     "submitted": "2026-08-20 12:43",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -263,7 +263,7 @@
     "submitted": "2026-02-24 15:25",
     "period_end": "2025-11-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -423,7 +423,7 @@
     "submitted": "2026-06-23 15:41",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -551,7 +551,7 @@
     "submitted": "2026-06-23 14:05",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -663,7 +663,7 @@
     "submitted": "2026-03-24 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "L is B",
    "wiki_match": "法人番号"
   },
@@ -679,7 +679,7 @@
     "submitted": "2026-03-26 14:27",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -695,7 +695,7 @@
     "submitted": "2026-06-30 15:30",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": "ソラコム",
    "wiki_match": "法人番号"
   },
@@ -711,7 +711,7 @@
     "submitted": "2026-03-26 15:43",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -743,7 +743,7 @@
     "submitted": "2026-03-26 13:54",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -759,7 +759,7 @@
     "submitted": "2026-06-22 10:17",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -823,7 +823,7 @@
     "submitted": "2026-09-28 15:30",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ダイブグループ",
    "wiki_match": "法人番号"
   },
@@ -839,7 +839,7 @@
     "submitted": "2026-03-30 09:00",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -855,7 +855,7 @@
     "submitted": "2026-03-25 15:31",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -871,7 +871,7 @@
     "submitted": "2026-11-24 16:48",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -887,7 +887,7 @@
     "submitted": "2026-09-28 16:53",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -919,7 +919,7 @@
     "submitted": "2026-06-24 15:38",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -967,7 +967,7 @@
     "submitted": "2025-12-19 14:20",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -983,7 +983,7 @@
     "submitted": "2026-06-24 13:01",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -999,7 +999,7 @@
     "submitted": "2026-04-27 15:21",
     "period_end": "2026-01-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -1191,7 +1191,7 @@
     "submitted": "2026-06-19 15:30",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": "ハンモック (企業)",
    "wiki_match": "法人番号"
   },
@@ -1223,7 +1223,7 @@
     "submitted": "2026-03-24 10:55",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -1890,7 +1890,7 @@
     "submitted": "2026-07-29 16:26",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -2034,7 +2034,7 @@
     "submitted": "2026-07-29 15:34",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "アストロスケールホールディングス",
    "wiki_match": "法人番号"
   },
@@ -2274,7 +2274,7 @@
     "submitted": "2026-08-27 16:39",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -2626,7 +2626,7 @@
     "submitted": "2026-09-29 13:43",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -2706,7 +2706,7 @@
     "submitted": "2026-06-24 15:30",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "MUSCAT GROUP",
    "wiki_match": "法人番号"
   },
@@ -2866,7 +2866,7 @@
     "submitted": "2026-09-25 16:12",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -2946,7 +2946,7 @@
     "submitted": "2026-09-24 16:40",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -3010,7 +3010,7 @@
     "submitted": "2026-08-27 16:13",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "PostPrime",
    "wiki_match": "記事名+証券コード"
   },
@@ -3218,7 +3218,7 @@
     "submitted": "2026-08-26 14:25",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ロゴスホールディングス",
    "wiki_match": "証券コード+社名"
   },
@@ -3250,7 +3250,7 @@
     "submitted": "2025-12-24 15:30",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -3266,7 +3266,7 @@
     "submitted": "2026-09-04 15:37",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -3362,7 +3362,7 @@
     "submitted": "2026-10-14 14:05",
     "period_end": "2026-07-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "カドス・コーポレーション",
    "wiki_match": "法人番号"
   },
@@ -3458,7 +3458,7 @@
     "submitted": "2026-01-29 16:05",
     "period_end": "2025-10-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "フィットイージー",
    "wiki_match": "法人番号"
   },
@@ -3698,7 +3698,7 @@
     "submitted": "2026-07-27 15:30",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "タイミー",
    "wiki_match": "法人番号"
   },
@@ -3938,7 +3938,7 @@
     "submitted": "2026-10-28 15:57",
     "period_end": "2026-07-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -4002,7 +4002,7 @@
     "submitted": "2026-03-26 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "Heartseed",
    "wiki_match": "法人番号"
   },
@@ -4114,7 +4114,7 @@
     "submitted": "2025-12-22 15:42",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -4482,7 +4482,7 @@
     "submitted": "2026-02-25 10:30",
     "period_end": "2025-11-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "オプロ",
    "wiki_match": "法人番号"
   },
@@ -4722,7 +4722,7 @@
     "submitted": "2025-12-23 11:28",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -5410,7 +5410,7 @@
     "submitted": "2025-12-25 16:57",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -5490,7 +5490,7 @@
     "submitted": "2025-12-26 10:07",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -5650,7 +5650,7 @@
     "submitted": "2026-11-25 16:45",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -5698,7 +5698,7 @@
     "submitted": "2026-11-27 14:50",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -5794,7 +5794,7 @@
     "submitted": "2026-09-28 10:02",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -5874,7 +5874,7 @@
     "submitted": "2026-06-22 14:45",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6002,7 +6002,7 @@
     "submitted": "2026-03-25 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6114,7 +6114,7 @@
     "submitted": "2026-11-16 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6226,7 +6226,7 @@
     "submitted": "2025-12-26 12:12",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6242,7 +6242,7 @@
     "submitted": "2026-06-29 16:21",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "AIフュージョンキャピタルグループ",
    "wiki_match": "法人番号"
   },
@@ -6274,7 +6274,7 @@
     "submitted": "2026-06-22 13:51",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ジーエルテクノホールディングス",
    "wiki_match": "法人番号"
   },
@@ -6290,7 +6290,7 @@
     "submitted": "2026-06-24 09:12",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6466,7 +6466,7 @@
     "submitted": "2025-12-26 15:43",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6546,7 +6546,7 @@
     "submitted": "2026-03-25 12:00",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": "日水コン",
    "wiki_match": "法人番号"
   },
@@ -6578,7 +6578,7 @@
     "submitted": "2026-06-29 15:36",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6594,7 +6594,7 @@
     "submitted": "2025-12-24 15:30",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6690,7 +6690,7 @@
     "submitted": "2026-03-25 15:39",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -6946,7 +6946,7 @@
     "submitted": "2026-03-24 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -7026,7 +7026,7 @@
     "submitted": "2025-12-19 16:01",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -7154,7 +7154,7 @@
     "submitted": "2026-07-27 09:27",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -7314,7 +7314,7 @@
     "submitted": "2026-05-27 15:30",
     "period_end": "2026-02-28"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ガーデン (飲食業)",
    "wiki_match": "法人番号"
   },
@@ -7394,7 +7394,7 @@
     "submitted": "2026-05-20 15:30",
     "period_end": "2026-02-20"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ハンワホームズ",
    "wiki_match": "法人番号"
   },
@@ -7506,7 +7506,7 @@
     "submitted": "2026-11-25 16:29",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -7554,7 +7554,7 @@
     "submitted": "2026-08-26 15:30",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -7650,7 +7650,7 @@
     "submitted": "2026-04-30 16:38",
     "period_end": "2026-01-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -7858,7 +7858,7 @@
     "submitted": "2026-02-27 15:35",
     "period_end": "2025-11-30"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "TMH",
    "wiki_match": "法人番号"
   },
@@ -8178,7 +8178,7 @@
     "submitted": "2026-06-19 16:00",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": "黒田電気",
    "wiki_match": "法人番号"
   },
@@ -8242,7 +8242,7 @@
     "submitted": "2026-06-23 15:23",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ラクサス・テクノロジーズ",
    "wiki_match": "法人番号"
   },
@@ -8402,7 +8402,7 @@
     "submitted": "2026-03-26 17:01",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": "Synspective",
    "wiki_match": "法人番号"
   },
@@ -8546,7 +8546,7 @@
     "submitted": "2026-06-23 15:09",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "リスキル (企業)",
    "wiki_match": "法人番号"
   },
@@ -8850,7 +8850,7 @@
     "submitted": "2026-06-11 11:30",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -9058,7 +9058,7 @@
     "submitted": "2026-03-24 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "GVA TECH",
    "wiki_match": "法人番号"
   },
@@ -9154,7 +9154,7 @@
     "submitted": "2026-06-23 15:41",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "クラシル",
    "wiki_match": "法人番号"
   },
@@ -9234,7 +9234,7 @@
     "submitted": "2026-06-22 13:07",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": "MIC (印刷業)",
    "wiki_match": "法人番号"
   },
@@ -9362,7 +9362,7 @@
     "submitted": "2026-06-22 15:30",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -9490,7 +9490,7 @@
     "submitted": "2026-06-16 16:00",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -9618,7 +9618,7 @@
     "submitted": "2026-05-27 15:45",
     "period_end": "2026-02-28"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -11122,7 +11122,7 @@
     "submitted": "2026-03-30 16:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "技術承継機構",
    "wiki_match": "法人番号"
   },
@@ -11346,7 +11346,7 @@
     "submitted": "2026-05-25 16:00",
     "period_end": "2026-02-28"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "フライヤー (企業)",
    "wiki_match": "法人番号"
   },
@@ -11442,7 +11442,7 @@
     "submitted": "2026-07-29 15:34",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ブッキングリゾート",
    "wiki_match": "法人番号"
   },
@@ -11474,7 +11474,7 @@
     "submitted": "2026-11-26 15:30",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -11762,7 +11762,7 @@
     "submitted": "2026-06-26 16:58",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -11810,7 +11810,7 @@
     "submitted": "2026-06-25 17:04",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "メディックス",
    "wiki_match": "法人番号"
   },
@@ -11906,7 +11906,7 @@
     "submitted": "2026-06-25 15:31",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -11970,7 +11970,7 @@
     "submitted": "2026-03-27 15:12",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ビジュアル・プロセッシング・ジャパン",
    "wiki_match": "法人番号"
   },
@@ -12082,7 +12082,7 @@
     "submitted": "2025-12-22 16:38",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -12130,7 +12130,7 @@
     "submitted": "2026-06-24 13:29",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": "ダイナミックマッププラットフォーム",
    "wiki_match": "法人番号"
   },
@@ -12322,7 +12322,7 @@
     "submitted": "2026-03-27 15:24",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -12450,7 +12450,7 @@
     "submitted": "2026-05-27 15:54",
     "period_end": "2026-02-28"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -12546,7 +12546,7 @@
     "submitted": "2026-08-26 15:36",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ジグザグ (企業)",
    "wiki_match": "法人番号"
   },
@@ -12642,7 +12642,7 @@
     "submitted": "2026-06-22 16:11",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -12850,7 +12850,7 @@
     "submitted": "2026-06-22 17:06",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": "IACEトラベル",
    "wiki_match": "法人番号"
   },
@@ -13378,7 +13378,7 @@
     "submitted": "2026-10-28 16:41",
     "period_end": "2026-07-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -13474,7 +13474,7 @@
     "submitted": "2026-06-23 12:18",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -13554,7 +13554,7 @@
     "submitted": "2026-08-28 15:31",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "エレベーターコミュニケーションズ",
    "wiki_match": "法人番号"
   },
@@ -14482,7 +14482,7 @@
     "submitted": "2026-05-25 15:30",
     "period_end": "2026-02-28"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "伊澤タオル",
    "wiki_match": "法人番号"
   },
@@ -14786,7 +14786,7 @@
     "submitted": "2026-11-24 15:36",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -14882,7 +14882,7 @@
     "submitted": "2026-06-24 13:01",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -15154,7 +15154,7 @@
     "submitted": "2026-08-26 16:36",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "レント (企業)",
    "wiki_match": "法人番号"
   },
@@ -15202,7 +15202,7 @@
     "submitted": "2026-11-25 16:00",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "リップス (化粧品メーカー)",
    "wiki_match": "法人番号"
   },
@@ -15570,7 +15570,7 @@
     "submitted": "2026-03-25 16:29",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -15602,7 +15602,7 @@
     "submitted": "2026-09-24 09:39",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": "ヒット (企業)",
    "wiki_match": "法人番号"
   },
@@ -16274,7 +16274,7 @@
     "submitted": "2026-09-28 16:00",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "みのや",
    "wiki_match": "法人番号"
   },
@@ -16690,7 +16690,7 @@
     "submitted": "2026-07-30 10:00",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -17970,7 +17970,7 @@
     "submitted": "2026-08-26 16:47",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -18498,7 +18498,7 @@
     "submitted": "2026-09-28 12:58",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -18754,7 +18754,7 @@
     "submitted": "2026-03-17 15:31",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -18914,7 +18914,7 @@
     "submitted": "2026-11-26 15:00",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "オーバーラップホールディングス",
    "wiki_match": "法人番号"
   },
@@ -18946,7 +18946,7 @@
     "submitted": "2026-03-19 16:14",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -19042,7 +19042,7 @@
     "submitted": "2026-06-22 12:03",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -19186,7 +19186,7 @@
     "submitted": "2026-06-17 11:44",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -19314,7 +19314,7 @@
     "submitted": "2026-02-26 15:30",
     "period_end": "2025-11-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ウリドキ",
    "wiki_match": "法人番号"
   },
@@ -19586,7 +19586,7 @@
     "submitted": "2026-03-24 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ムービンストラテジックキャリア",
    "wiki_match": "法人番号"
   },
@@ -20258,7 +20258,7 @@
     "submitted": "2026-11-24 15:30",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -20322,7 +20322,7 @@
     "submitted": "2026-06-24 16:00",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -20434,7 +20434,7 @@
     "submitted": "2026-03-25 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "ユーソナー",
    "wiki_match": "法人番号"
   },
@@ -20834,7 +20834,7 @@
     "submitted": "2026-07-24 15:31",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "サイバーソリューションズ",
    "wiki_match": "法人番号"
   },
@@ -21138,7 +21138,7 @@
     "submitted": "2026-06-25 15:30",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "インフキュリオン",
    "wiki_match": "法人番号"
   },
@@ -21522,7 +21522,7 @@
     "submitted": "2026-07-23 15:59",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -21666,7 +21666,7 @@
     "submitted": "2026-01-30 15:30",
     "period_end": "2025-10-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -22082,7 +22082,7 @@
     "submitted": "2026-04-28 17:02",
     "period_end": "2026-01-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ノースサンド",
    "wiki_match": "法人番号"
   },
@@ -22994,7 +22994,7 @@
     "submitted": "2026-04-28 16:00",
     "period_end": "2026-01-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "HUMAN MADE",
    "wiki_match": "法人番号"
   },
@@ -23394,7 +23394,7 @@
     "submitted": "2026-01-27 15:31",
     "period_end": "2025-10-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "BRANU",
    "wiki_match": "法人番号"
   },
@@ -23650,7 +23650,7 @@
     "submitted": "2026-01-29 13:52",
     "period_end": "2025-10-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "FUNDINNO",
    "wiki_match": "法人番号"
   },
@@ -23730,7 +23730,7 @@
     "submitted": "2026-08-26 16:32",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "インテリックスホールディングス",
    "wiki_match": "法人番号"
   },
@@ -23810,7 +23810,7 @@
     "submitted": "2026-08-26 17:04",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "QPSホールディングス",
    "wiki_match": "法人番号"
   },
@@ -24242,7 +24242,7 @@
     "submitted": "2026-02-27 16:54",
     "period_end": "2025-11-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -24402,7 +24402,7 @@
     "submitted": "2026-03-23 15:45",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -24482,7 +24482,7 @@
     "submitted": "2026-03-30 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "ミラティブ",
    "wiki_match": "法人番号"
   },
@@ -24674,7 +24674,7 @@
     "submitted": "2026-06-24 16:31",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -24834,7 +24834,7 @@
     "submitted": "2025-12-26 15:48",
     "period_end": "2025-09-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -24914,7 +24914,7 @@
     "submitted": "2026-06-26 15:30",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -24962,7 +24962,7 @@
     "submitted": "2026-03-25 16:00",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -24994,7 +24994,7 @@
     "submitted": "2026-03-25 15:31",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "PRONI",
    "wiki_match": "法人番号"
   },
@@ -25042,7 +25042,7 @@
     "submitted": "2026-03-25 15:47",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "リブ・コンサルティング",
    "wiki_match": "法人番号"
   },
@@ -25058,7 +25058,7 @@
     "submitted": "2026-03-27 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "ドリーム・アーツ",
    "wiki_match": "法人番号"
   },
@@ -25314,7 +25314,7 @@
     "submitted": "2026-06-22 15:00",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -25410,7 +25410,7 @@
     "submitted": "2026-03-25 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "パワーエックス",
    "wiki_match": "法人番号"
   },
@@ -26445,7 +26445,7 @@
     "submitted": "2026-07-27 16:00",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "TOブックス",
    "wiki_match": "法人番号"
   },
@@ -26813,7 +26813,7 @@
     "submitted": "2026-03-26 16:27",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -26829,7 +26829,7 @@
     "submitted": "2026-08-27 12:01",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": "ギークリー",
    "wiki_match": "法人番号"
   },
@@ -27405,7 +27405,7 @@
     "submitted": "2026-03-30 14:40",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -27469,7 +27469,7 @@
     "submitted": "2026-06-24 16:10",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -27597,7 +27597,7 @@
     "submitted": "2026-08-25 16:55",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -28637,7 +28637,7 @@
     "submitted": "2026-05-25 15:30",
     "period_end": "2026-02-28"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ビタブリッドジャパン",
    "wiki_match": "記事名+証券コード"
   },
@@ -28653,7 +28653,7 @@
     "submitted": "2026-06-25 10:29",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": "ARCHION",
    "wiki_match": "法人番号"
   },
@@ -28749,7 +28749,7 @@
     "submitted": "2026-01-13 13:32",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "GMSグループ",
    "wiki_match": "法人番号"
   },
@@ -28797,7 +28797,7 @@
     "submitted": "2025-12-26 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -28861,7 +28861,7 @@
     "submitted": "2025-11-25 15:59",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -28936,7 +28936,7 @@
     "submitted": "2026-06-26 14:36",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "システムエグゼ",
    "wiki_match": "法人番号"
   },
@@ -28968,7 +28968,7 @@
     "submitted": "2026-06-29 15:00",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -28984,7 +28984,7 @@
     "submitted": "2026-06-23 15:30",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -29080,7 +29080,7 @@
     "submitted": "2026-03-27 16:00",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "AlbaLink",
    "wiki_match": "法人番号"
   },
@@ -29128,7 +29128,7 @@
     "submitted": "2026-06-30 15:02",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "バトンズ",
    "wiki_match": "法人番号"
   },
@@ -29160,7 +29160,7 @@
     "submitted": "2026-07-21 15:35",
     "period_end": "2026-04-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -29400,7 +29400,7 @@
     "submitted": "2026-03-24 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -29464,7 +29464,7 @@
     "submitted": "2026-03-30 13:24",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -29480,7 +29480,7 @@
     "submitted": "2026-06-23 14:00",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -29496,7 +29496,7 @@
     "submitted": "2026-09-24 10:33",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -29592,7 +29592,7 @@
     "submitted": "2026-03-27 09:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "雨風太陽",
    "wiki_match": "法人番号"
   },
@@ -29608,7 +29608,7 @@
     "submitted": "2026-03-27 16:28",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "ナイル (企業)",
    "wiki_match": "法人番号"
   },
@@ -29624,7 +29624,7 @@
     "submitted": "2026-03-26 09:00",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "マーソ",
    "wiki_match": "法人番号"
   },
@@ -29640,7 +29640,7 @@
     "submitted": "2026-06-25 15:47",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -30072,7 +30072,7 @@
     "submitted": "2026-03-05 16:03",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -30200,7 +30200,7 @@
     "submitted": "2026-08-28 17:00",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "GO (タクシー関連企業)",
    "wiki_match": "法人番号"
   },
@@ -30376,7 +30376,7 @@
     "submitted": "2026-06-19 11:13",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": "全保連",
    "wiki_match": "法人番号"
   },
@@ -30392,7 +30392,7 @@
     "submitted": "2026-09-28 15:30",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -30488,7 +30488,7 @@
     "submitted": "2026-03-25 10:38",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -30504,7 +30504,7 @@
     "submitted": "2026-08-26 13:33",
     "period_end": "2026-05-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "W早稲田ゼミ",
    "wiki_match": "法人番号"
   },
@@ -30520,7 +30520,7 @@
     "submitted": "2026-06-24 12:27",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -30600,7 +30600,7 @@
     "submitted": "2026-04-23 10:11",
     "period_end": "2026-01-31"
    },
-   "auditor": null,
+   "auditor": "pwc",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -30616,7 +30616,7 @@
     "submitted": "2026-03-24 15:43",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ラーメン魁力屋",
    "wiki_match": "法人番号"
   },
@@ -30632,7 +30632,7 @@
     "submitted": "2026-06-16 16:00",
     "period_end": "2026-03-31"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -30648,7 +30648,7 @@
     "submitted": "2026-11-27 15:30",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "ネイス",
    "wiki_match": "法人番号"
   },
@@ -30760,7 +30760,7 @@
     "submitted": "2026-03-11 16:45",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -31000,7 +31000,7 @@
     "submitted": "2026-06-09 11:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": "ティアフォー",
    "wiki_match": "法人番号"
   },
@@ -31624,7 +31624,7 @@
     "submitted": "2026-09-25 15:30",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -32024,7 +32024,7 @@
     "submitted": "2026-09-18 15:40",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -32136,7 +32136,7 @@
     "submitted": "2026-10-30 10:13",
     "period_end": "2026-07-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -32408,7 +32408,7 @@
     "submitted": "2026-09-30 14:24",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -33384,7 +33384,7 @@
     "submitted": "2026-11-24 16:11",
     "period_end": "2026-08-31"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -33528,7 +33528,7 @@
     "submitted": "2026-08-13 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": "オリバー (家具)",
    "wiki_match": "法人番号"
   },
@@ -33640,7 +33640,7 @@
     "submitted": "2026-08-14 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "オーディオストック",
    "wiki_match": "法人番号"
   },
@@ -33784,7 +33784,7 @@
     "submitted": "2026-08-14 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -33928,7 +33928,7 @@
     "submitted": "2026-08-14 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -34040,7 +34040,7 @@
     "submitted": "2026-09-30 12:00",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -34136,7 +34136,7 @@
     "submitted": "2026-08-17 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "Skyfall",
    "wiki_match": "記事名+証券コード"
   },
@@ -35064,7 +35064,7 @@
     "submitted": "2026-09-29 15:30",
     "period_end": "2026-06-30"
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -35640,7 +35640,7 @@
     "submitted": "2026-06-08 16:01",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -35736,7 +35736,7 @@
     "submitted": "2026-06-05 16:24",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "NOK Group",
    "wiki_match": "記事名+証券コード"
   },
@@ -35816,7 +35816,7 @@
     "submitted": "2026-06-10 10:11",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "キューデンホールディングス",
    "wiki_match": "法人番号"
   },
@@ -36168,7 +36168,7 @@
     "submitted": "2026-09-07 15:30",
     "period_end": "2025-12-31"
    },
-   "auditor": null,
+   "auditor": "azsa",
    "wiki_title": "クラサスケミカル",
    "wiki_match": "法人番号"
   },
@@ -36376,7 +36376,7 @@
     "submitted": "2026-09-08 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -36792,7 +36792,7 @@
     "submitted": "2026-09-28 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -36904,7 +36904,7 @@
     "submitted": "2026-09-28 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -37144,7 +37144,7 @@
     "submitted": "2026-09-30 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -37288,7 +37288,7 @@
     "submitted": "2026-09-30 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -37496,7 +37496,7 @@
     "submitted": "2026-10-01 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -37592,7 +37592,7 @@
     "submitted": "2026-10-06 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -38024,7 +38024,7 @@
     "submitted": "2026-10-16 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "tohmatsu",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -38328,7 +38328,7 @@
     "submitted": "2026-10-26 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -55683,7 +55683,7 @@
     "submitted": "2026-01-28 13:53",
     "period_end": "2025-10-31"
    },
-   "auditor": null,
+   "auditor": "ey",
    "wiki_title": null,
    "wiki_match": null
   },
@@ -55715,7 +55715,7 @@
     "submitted": "2026-05-29 16:33",
     "period_end": "2026-02-28"
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": "バリュークリエーション",
    "wiki_match": "法人番号"
   },
@@ -56542,7 +56542,7 @@
     "submitted": "2026-09-07 15:30",
     "period_end": null
    },
-   "auditor": null,
+   "auditor": "other",
    "wiki_title": null,
    "wiki_match": null
   },
