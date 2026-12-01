@@ -6,12 +6,12 @@
 <title>PwC Japanの監査先をランダム表示 | 監査先ランダム企業研究</title>
 <meta name="description" content="PwC Japan有限責任監査法人が監査する上場企業から1社をランダムに選び、Wikipediaの記事を開きます。">
 <meta property="og:title" content="PwC Japanの監査先をランダム表示">
-<meta property="og:description" content="PwC Japan有限責任監査法人が監査する上場企業3社から1社をランダムに選び、Wikipediaの記事を開きます。">
+<meta property="og:description" content="PwC Japan有限責任監査法人が監査する上場企業41社から1社をランダムに選び、Wikipediaの記事を開きます。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <script>
 (function () {
-  var T = ["カゴメ", "中外炉工業", "高田工業所"];
+  var T = ["H.U.グループホールディングス", "TOWA", "アイシン", "アイチコーポレーション", "アルバック", "オーナンバ", "カゴメ", "クラウディアホールディングス", "クラレ", "シキボウ", "シャープ", "ジェイテクト", "ソニーグループ", "ダイフク", "ツムラ", "トヨタ紡織", "トーア紡コーポレーション", "トーカロ", "ハーモニック・ドライブ・システムズ", "ファインシンター", "フジクラ", "ホクシン", "中外炉工業", "京セラ", "京都機械工具", "共和レザー", "大和工業", "大阪ソーダ", "太陽ホールディングス", "小森コーポレーション", "岡山製紙", "愛知製鋼", "日本パーカライジング", "旭化成", "旭有機材", "東芝テック", "沖電気工業", "芝浦メカトロニクス", "豊田合成", "酒井重工業", "高田工業所"];
   // 各社が均等な確率になるよう、偏りのない乱数で1社を選ぶ
   var n = T.length, limit = Math.floor(4294967296 / n) * n, b = new Uint32Array(1);
   do { crypto.getRandomValues(b); } while (b[0] >= limit);
