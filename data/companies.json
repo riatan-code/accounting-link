@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-01T18:33:11+09:00",
+ "generated_at": "2026-12-04T19:32:22+09:00",
  "complete": true,
  "sources": {
-  "listed_companies": "EDINETコードリスト(金融庁) 2026年12月01日現在",
+  "listed_companies": "EDINETコードリスト(金融庁) 2026年12月04日現在",
   "auditor": "EDINET API v2 で取得した各社の最新の有価証券報告書(上場直後で未提出の会社は有価証券届出書)に含まれる監査報告書",
   "auditor_reports_submitted_between": [
    "2025-11-25",
@@ -32494,7 +32494,7 @@
   },
   {
    "edinet_code": "E30120",
-   "name": "シンメンテホールディングス株式会社",
+   "name": "三機シンメンテホールディングス株式会社",
    "sec_code": "6086",
    "corporate_number": "3010701013924",
    "industry": "サービス業",
@@ -38025,8 +38025,8 @@
     "period_end": null
    },
    "auditor": "tohmatsu",
-   "wiki_title": null,
-   "wiki_match": null
+   "wiki_title": "TOKIUM",
+   "wiki_match": "記事名+証券コード"
   },
   {
    "edinet_code": "E01759",
@@ -38395,6 +38395,17 @@
    "auditor": "other",
    "wiki_title": "ダイヤモンドエレクトリックホールディングス",
    "wiki_match": "法人番号"
+  },
+  {
+   "edinet_code": "E42285",
+   "name": "Ｍ＆Ａロイヤルアドバイザリー株式会社",
+   "sec_code": "669A",
+   "corporate_number": "2010001222945",
+   "industry": "サービス業",
+   "report": null,
+   "auditor": null,
+   "wiki_title": null,
+   "wiki_match": null
   },
   {
    "edinet_code": "E01765",
@@ -45774,7 +45785,7 @@
   },
   {
    "edinet_code": "E03316",
-   "name": "株式会社ユナイテッドアローズ",
+   "name": "株式会社ＴＡＢＡＹＡホールディングス",
    "sec_code": "7606",
    "corporate_number": "1011001028441",
    "industry": "小売業",
@@ -45785,8 +45796,8 @@
     "period_end": "2026-03-31"
    },
    "auditor": "tohmatsu",
-   "wiki_title": "ユナイテッドアローズ",
-   "wiki_match": "法人番号"
+   "wiki_title": null,
+   "wiki_match": null
   },
   {
    "edinet_code": "E02896",
@@ -46414,7 +46425,7 @@
   },
   {
    "edinet_code": "E35766",
-   "name": "株式会社交換できるくん",
+   "name": "リフォームテクノロジー株式会社",
    "sec_code": "7695",
    "corporate_number": "2011001073362",
    "industry": "サービス業",
@@ -52537,7 +52548,7 @@
   },
   {
    "edinet_code": "E04946",
-   "name": "リコーリース株式会社",
+   "name": "リトレス株式会社",
    "sec_code": "8566",
    "corporate_number": "7010601037788",
    "industry": "その他金融業",
